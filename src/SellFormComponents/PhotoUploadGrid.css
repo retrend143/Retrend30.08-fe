@@ -1,0 +1,233 @@
+.photo-upload-grid {
+  margin-top: 1rem;
+  margin-left: 0;
+  text-align: left;
+}
+
+.photo-upload-title {
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-bottom: 1.2rem;
+  color: #333;
+  letter-spacing: 0.5px;
+  position: relative;
+  padding-bottom: 8px;
+}
+
+.photo-upload-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 50px;
+  height: 3px;
+  background-color: #0d6efd;
+  border-radius: 3px;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 140px);
+  grid-auto-rows: 140px;
+  gap: 10px;
+  max-width: 100%;
+  margin-bottom: 10px;
+  justify-content: start;
+}
+
+.photo-grid-item {
+  position: relative;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 1/1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fff;
+  width: 140px;
+  height: 140px;
+  max-width: 100%;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.add-photo-item {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed #0d6efd;
+  color: #0d6efd;
+  background-color: rgba(13, 110, 253, 0.03);
+}
+
+.add-photo-item:hover {
+  background-color: rgba(13, 110, 253, 0.08);
+  border-color: #0a58ca;
+}
+
+.placeholder-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #aaa;
+  border: 1px dashed #ddd;
+  background-color: #f9f9f9;
+}
+
+.placeholder-item:hover {
+  background-color: #f0f0f0;
+  border-color: #ccc;
+}
+
+.placeholder-icon {
+  color: #aaa;
+  opacity: 0.7;
+}
+
+.image-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.uploaded-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  transition: transform 0.3s ease;
+}
+
+.image-container:hover .uploaded-image {
+  transform: scale(1.05);
+}
+
+.delete-button {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background-color: #ff3b30;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 20;
+  padding: 0;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  pointer-events: auto;
+}
+
+.delete-x {
+  color: white;
+  font-size: 26px;
+  font-weight: bold;
+  line-height: 1;
+  margin-top: -2px;
+}
+
+.delete-button:hover {
+  background-color: #ff1a1a;
+  transform: scale(1.1);
+}
+
+.delete-button:active {
+  background-color: #cc0000;
+  transform: scale(0.95);
+}
+
+.file-input {
+  display: none;
+}
+
+.add-photo-text {
+  font-size: 16px;
+  margin-top: 8px;
+  color: #0d6efd;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.upload-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+}
+
+.photo-count {
+  font-size: 14px;
+  color: #6c757d;
+  background-color: #f8f9fa;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid #e9ecef;
+  font-weight: 500;
+}
+
+/* View more button in grid */
+.view-more-item {
+  cursor: pointer;
+  background-color: rgba(13, 110, 253, 0.08);
+  border: 2px dashed #0d6efd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.view-more-item:hover {
+  background-color: rgba(13, 110, 253, 0.15);
+  transform: scale(1.02);
+}
+
+.view-more-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #0d6efd;
+}
+
+.view-more-count {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.view-more-text {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Show All/Show Less button */
+.view-toggle-button {
+  background-color: #0d6efd;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.view-toggle-button:hover {
+  background-color: #0b5ed7;
+}
+
+/* Error message styling */
+.mandatory-field {
+  color: #ff4040;
+  font-size: 12px;
+  margin-top: 5px;
+}

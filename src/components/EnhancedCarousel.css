@@ -1,0 +1,149 @@
+/* Enhanced Carousel Styles */
+
+.enhanced-carousel {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.enhanced-carousel .carousel-control-prev,
+.enhanced-carousel .carousel-control-next {
+  width: 40px;
+  height: 40px;
+  background-color: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.7;
+  margin: 0 15px;
+}
+
+.enhanced-carousel .carousel-control-prev:hover,
+.enhanced-carousel .carousel-control-next:hover {
+  opacity: 1;
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.enhanced-carousel .carousel-indicators {
+  bottom: 20px;
+}
+
+.enhanced-carousel .carousel-indicators button {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+  margin: 0 5px;
+}
+
+.enhanced-carousel .carousel-indicators button.active {
+  background-color: #fff;
+}
+
+.carousel-image {
+  transition: transform 0.3s ease;
+}
+
+.carousel-image:hover {
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+/* Thumbnail styles */
+.carousel-thumbnail {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.carousel-thumbnail:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.carousel-thumbnail.active {
+  border-color: #3182ce !important;
+  box-shadow: 0 0 0 2px #3182ce;
+}
+
+/* Fullscreen Carousel Styles */
+.fullscreen-carousel {
+  height: 100vh;
+  width: 100vw;
+}
+
+.fullscreen-carousel .carousel-control-prev,
+.fullscreen-carousel .carousel-control-next {
+  width: 60px;
+  height: 60px;
+  background-color: rgba(0, 0, 0, 0.3);
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.7;
+  margin: 0 30px;
+}
+
+.fullscreen-carousel .carousel-control-prev:hover,
+.fullscreen-carousel .carousel-control-next:hover {
+  opacity: 1;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.fullscreen-carousel .carousel-indicators {
+  bottom: 30px;
+}
+
+.fullscreen-carousel .carousel-indicators button {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+  margin: 0 6px;
+}
+
+.fullscreen-carousel .carousel-indicators button.active {
+  background-color: #fff;
+  transform: scale(1.2);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .enhanced-carousel .carousel-control-prev,
+  .enhanced-carousel .carousel-control-next {
+    width: 30px;
+    height: 30px;
+    margin: 0 10px;
+  }
+  
+  .enhanced-carousel .carousel-indicators {
+    bottom: 10px;
+  }
+  
+  .enhanced-carousel .carousel-indicators button {
+    width: 8px;
+    height: 8px;
+    margin: 0 3px;
+  }
+  
+  .fullscreen-carousel .carousel-control-prev,
+  .fullscreen-carousel .carousel-control-next {
+    width: 40px;
+    height: 40px;
+    margin: 0 15px;
+  }
+}
+
+@media (max-width: 576px) {
+  .enhanced-carousel .carousel-control-prev,
+  .enhanced-carousel .carousel-control-next {
+    width: 25px;
+    height: 25px;
+    margin: 0 5px;
+  }
+  
+  .fullscreen-carousel .carousel-control-prev,
+  .fullscreen-carousel .carousel-control-next {
+    width: 35px;
+    height: 35px;
+    margin: 0 10px;
+  }
+}

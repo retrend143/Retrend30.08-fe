@@ -1,0 +1,414 @@
+/* ResponsiveCardStyles.css - Consistent card sizing across all devices */
+
+/* Base card styles - applied to all screen sizes */
+.product-card-container {
+  width: 100%;
+  height: auto !important; /* Remove fixed height */
+  min-height: auto !important;
+  max-height: none !important;
+  aspect-ratio: auto !important; /* Remove fixed aspect ratio */
+}
+
+/* Force all cards to have the same height within their grid cells */
+.chakra-grid .olx-product-card {
+  width: 100%;
+  height: auto !important;
+  min-height: auto !important;
+  max-height: none !important;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Force image containers to maintain consistent height */
+.olx-card-image-container {
+  height: 160px !important; /* Reduced from 180px */
+  min-height: 160px !important;
+  max-height: 160px !important;
+  overflow: hidden;
+  flex-shrink: 0; /* Prevent image from shrinking */
+}
+
+/* Ensure image wrapper maintains aspect ratio */
+.olx-card-image-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Force images to be consistent size */
+.olx-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Make content area consistent */
+.olx-card-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: auto !important;
+  max-height: none !important;
+  overflow: hidden;
+  padding: 8px !important; /* Reduced padding */
+}
+
+/* Ensure grid layout is consistent */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); /* Reduced from 280px */
+  grid-auto-rows: auto !important; /* Remove fixed row height */
+  grid-gap: 20px; /* Reduced gap */
+}
+
+/* Force grid items to maintain aspect ratio */
+.product-grid-item {
+  position: relative;
+  height: auto !important;
+  margin-bottom: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* Ensure all cards have consistent sizing */
+.product-grid-item .olx-product-card,
+.product-grid-item .product-card-container {
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 !important;
+}
+
+/* Consistent card sizing across all components */
+.olx-product-card {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  flex: 1 !important;
+}
+
+.product-card-container {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  flex: 1 !important;
+}
+
+/* Desktop specific styles (5 cards per row) */
+@media (min-width: 1200px) {
+  .product-grid {
+    grid-template-columns: repeat(5, 1fr);
+    grid-gap: 20px; /* Reduced gap */
+  }
+  
+  .olx-product-card {
+    min-height: auto !important;
+    max-height: none !important;
+    margin-bottom: 0 !important;
+  }
+  
+  .olx-card-image-container {
+    height: 160px !important; /* Consistent height */
+    min-height: 160px !important;
+    max-height: 160px !important;
+  }
+}
+
+/* Large desktop (4 cards per row) */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .product-grid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-gap: 18px; /* Reduced gap */
+  }
+  
+  .olx-product-card {
+    min-height: auto !important;
+    max-height: none !important;
+    margin-bottom: 0 !important;
+  }
+  
+  .olx-card-image-container {
+    height: 160px !important; /* Consistent height */
+    min-height: 160px !important;
+    max-height: 160px !important;
+  }
+}
+
+/* Tablet (3 cards per row) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr);
+    grid-gap: 16px; /* Reduced gap */
+  }
+  
+  .olx-product-card {
+    min-height: auto !important;
+    max-height: none !important;
+    margin-bottom: 0 !important;
+  }
+  
+  .olx-card-image-container {
+    height: 160px !important; /* Consistent height */
+    min-height: 160px !important;
+    max-height: 160px !important;
+  }
+}
+
+/* Mobile (2 cards per row) */
+@media (max-width: 767.98px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-gap: 14px; /* Reduced gap */
+  }
+  
+  .olx-product-card {
+    min-height: auto !important;
+    max-height: none !important;
+    margin-bottom: 0 !important;
+  }
+  
+  .olx-card-image-container {
+    height: 160px !important; /* Consistent height */
+    min-height: 160px !important;
+    max-height: 160px !important;
+  }
+  
+  .olx-card-content {
+    min-height: auto !important;
+    max-height: none !important;
+    padding: 6px !important;
+  }
+  
+  .olx-price {
+    font-size: 16px !important;
+  }
+  
+  .olx-title {
+    font-size: 14px !important;
+  }
+  
+  .olx-details {
+    font-size: 11px !important;
+  }
+}
+
+/* Small mobile - stack to 1 column */
+@media (max-width: 575.98px) {
+  .product-grid {
+    grid-template-columns: 1fr !important; /* Single column on small mobile */
+    grid-gap: 16px !important;
+    max-width: 300px !important; /* Reduced from 320px */
+    margin: 0 auto !important; /* Center the single column */
+  }
+  
+  .olx-product-card {
+    min-height: auto !important;
+    max-height: none !important;
+    margin-bottom: 0 !important;
+  }
+  
+  .olx-card-image-container {
+    height: 160px !important; /* Consistent height */
+    min-height: 160px !important;
+    max-height: 160px !important;
+  }
+  
+  .olx-card-content {
+    min-height: auto !important;
+    max-height: none !important;
+    padding: 10px !important; /* Reduced padding */
+  }
+  
+  .olx-price {
+    font-size: 16px !important;
+    margin-bottom: 2px !important;
+  }
+  
+  .olx-title {
+    font-size: 14px !important;
+    margin-bottom: 2px !important;
+  }
+  
+  .olx-details {
+    font-size: 11px !important;
+    margin-bottom: 4px !important;
+  }
+  
+  .olx-location-date {
+    font-size: 10px !important;
+  }
+}
+
+/* Very small mobile - ensure single column */
+@media (max-width: 380px) {
+  .product-grid {
+    grid-template-columns: 1fr !important;
+    grid-gap: 12px !important;
+    max-width: 260px !important; /* Reduced from 280px */
+    padding: 0 8px !important;
+  }
+
+  .olx-product-card {
+    min-height: auto !important;
+    max-height: none !important;
+    margin-bottom: 0 !important;
+  }
+  
+  .olx-card-image-container {
+    height: 160px !important; /* Consistent height */
+    min-height: 160px !important;
+    max-height: 160px !important;
+  }
+  
+  .olx-price {
+    font-size: 15px !important;
+  }
+  
+  .olx-title {
+    font-size: 13px !important;
+  }
+}
+
+/* Additional styles for My Ads page to prevent footer overlap */
+.my-ads-container {
+  margin-bottom: 60px !important;
+  padding-bottom: 30px !important;
+}
+
+.my-ads-grid {
+  margin-bottom: 40px !important;
+}
+
+/* MyAds specific responsive grid adjustments */
+.my-ads-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) !important; /* Reduced from 280px */
+  gap: 20px !important; /* Reduced from 24px */
+  width: 100% !important;
+}
+
+/* Mobile adjustments for MyAds */
+@media (max-width: 767.98px) {
+  .my-ads-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 14px !important; /* Reduced from 16px */
+  }
+  
+  .my-ads-grid .olx-card-image-container {
+    height: 160px !important; /* Consistent height */
+    min-height: 160px !important;
+    max-height: 160px !important;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .my-ads-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+    max-width: 300px !important; /* Reduced from 320px */
+    margin: 0 auto !important;
+  }
+  
+  .my-ads-grid .olx-card-image-container {
+    height: 160px !important; /* Consistent height */
+    min-height: 160px !important;
+    max-height: 160px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .my-ads-grid {
+    max-width: 260px !important; /* Reduced from 280px */
+    gap: 12px !important;
+    padding: 0 8px !important;
+  }
+  
+  .my-ads-grid .olx-card-image-container {
+    height: 160px !important; /* Consistent height */
+    min-height: 160px !important;
+    max-height: 160px !important;
+  }
+}
+
+/* Additional styles for Home page to prevent footer overlap */
+.home-container {
+  margin-bottom: 80px !important;
+  padding-bottom: 40px !important;
+}
+
+.product-grid {
+  margin-bottom: 30px !important;
+}
+
+/* Fix for My Ads page card buttons */
+.product-card-container {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.product-grid-item .chakra-card__footer {
+  padding: 8px 8px 12px 8px !important;
+  margin-top: 0 !important;
+  position: relative !important;
+  bottom: 0 !important;
+}
+
+.product-grid-item .chakra-card__body {
+  padding-bottom: 0 !important;
+}
+
+/* Responsive button adjustments for My Ads page */
+@media (max-width: 575.98px) {
+  .product-grid-item .chakra-button {
+    font-size: 11px !important;
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+    height: 28px !important; /* Reduced from 32px */
+    min-width: auto !important;
+    margin-bottom: 0 !important;
+    flex: 1 !important; /* Make buttons equal width */
+  }
+  
+  .product-grid-item .chakra-card__footer {
+    padding: 8px 8px 12px 8px !important; /* Reduced padding */
+  }
+  
+  .product-grid-item .chakra-card__body {
+    padding: 12px 12px 0 12px !important; /* Reduced padding */
+  }
+  
+  .product-grid-item .chakra-stack {
+    margin-top: 8px !important; /* Reduced margin */
+    margin-bottom: 0 !important;
+  }
+  
+  /* Ensure buttons are properly spaced in single column */
+  .product-grid-item .chakra-card__footer .chakra-flex {
+    gap: 6px !important; /* Reduced gap */
+    flex-wrap: wrap !important;
+  }
+}
+
+/* Additional adjustments for very small screens */
+@media (max-width: 380px) {
+  .product-grid-item .chakra-button {
+    font-size: 10px !important;
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+    height: 26px !important; /* Reduced from 30px */
+  }
+  
+  .product-grid-item .chakra-card__footer {
+    padding: 6px 6px 10px 6px !important; /* Reduced padding */
+  }
+  
+  .product-grid-item .chakra-card__body {
+    padding: 10px 10px 0 10px !important; /* Reduced padding */
+  }
+} 
